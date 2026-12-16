@@ -41,7 +41,6 @@ dhara-assessment/
 │       ├── main.tsx                # Frontend entry point
 │       └── styles.css              # Frontend styles
 ├── server/                         # Express API
-│   ├── diagrams/                   # Agentic SDLC and workflow diagrams
 │   ├── src/
 │   │   ├── app.ts                  # Routes and middleware
 │   │   ├── index.ts                # Server startup
@@ -53,7 +52,8 @@ dhara-assessment/
 │   ├── tests/
 │   │   └── motorInsuranceService.test.ts
 │   ├── .env.example
-|── presentation.html               # Agentic SDLC presentation
+├── diagrams/                       # Agentic SDLC and workflow diagrams
+├── presentation.html               # Agentic SDLC presentation
 ├── README.md
 ├── solution.md                     # Motor-insurance requirements and
 └── package.json                    # Root development/build scripts

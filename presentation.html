@@ -140,7 +140,7 @@
         <h2 id="design-heading">High level design</h2>
         <figure>
           <img
-            src="./server/diagrams/AI-Driven SDLC Flowchart.png"
+            src="./diagrams/AI-Driven SDLC Flowchart.png"
             alt="AI-driven software development lifecycle flowchart, from requirements and solution design through development, testing, review, deployment, and monitoring."
           />
         </figure>
@@ -552,7 +552,7 @@
             through the changes to a PR behavior.
           </li>
         </ul>
-        <h3>Representative task results</h3>
+        <h3>Failures - Successful capture results</h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -654,6 +654,66 @@
             inference overhead.
           </li>
         </ul>
+      </section>
+
+      <section aria-labelledby="apra-heading">
+        <h2 id="apra-heading">
+          APRA regulatory requirements - Out of scope/future considerations
+        </h2>
+        <h3>Central AI Security &amp; Privacy Agent</h3>
+        <p>
+          <strong>Proposed agent:</strong>
+          <code>ai-security-governance.agent.md</code>
+        </p>
+        <p>
+          Introduce a central AI Security &amp; Privacy Agent to enforce data
+          protection policies across all SDLC agents, ensuring customer personal
+          information and claims data remain protected in an APRA-regulated
+          environment.
+        </p>
+        <p><strong>Key responsibilities:</strong></p>
+        <ul>
+          <li>
+            <strong>Data Classification:</strong> Identify and classify
+            personal, sensitive, financial and claims data.
+          </li>
+          <li>
+            <strong>Data Masking:</strong> Mask or redact sensitive customer
+            information before AI processing.
+          </li>
+          <li>
+            <strong>Access Control:</strong> Enforce least-privilege access so
+            agents only access data required for their tasks.
+          </li>
+          <li>
+            <strong>Data Leakage Prevention:</strong> Detect and block
+            unauthorised disclosure of confidential information.
+          </li>
+          <li>
+            <strong>Model Governance:</strong> Restrict AI processing to
+            organisation-approved models and endpoints.
+          </li>
+          <li>
+            <strong>Audit &amp; Logging:</strong> Maintain traceable records of
+            agent activities, data access and security decisions.
+          </li>
+          <li>
+            <strong>Prompt Security:</strong> Prevent sensitive information from
+            being exposed through AI prompts and responses.
+          </li>
+          <li>
+            <strong>Compliance Validation:</strong> Ensure agent workflows
+            adhere to organisational security policies and regulatory
+            requirements.
+          </li>
+        </ul>
+        <p>
+          <strong>Key principle:</strong> Security must be enforced at multiple
+          levels, including AI agents, application services and infrastructure.
+          Independent controls such as encryption, network restrictions, access
+          management and DLP must complement the agent, ensuring AI cannot
+          bypass security policies or expose customer data.
+        </p>
       </section>
     </main>
   </body>
