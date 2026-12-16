@@ -1,0 +1,10 @@
+[
+  {
+    "name": "New Customer Discount Rule",
+    "prompt": "Introduce a customer discount rule for loyal new. If the request payload API has isNewCustomer set to true, apply a 10% discount to the calculated premium amount otherwise do not apply any discount. Update the calculateMotorInsurancePremium function to include this new rule."
+  },
+  {
+    "name": "Loyal Customer Discount Rule",
+    "prompt": "Introduce a customer discount rule for loyal customers. Criteria - request payload now has customerSince field. If the request payload API has isNewCustomer set to true, apply a 10% discount to the calculated premium amount otherwise do not apply any discount. Update the calculateMotorInsurancePremium function to include this new rule."
+  }
+]
