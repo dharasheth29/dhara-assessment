@@ -32,8 +32,6 @@ dhara-assessment/
 │   │   ├── solution-review/            # Solution and architecture review
 │   │   ├── task-to-pr/                 # Task-to-PR lifecycle
 │   │   └── test-validation/            # Build and test validation
-│   ├── prompts/
-│   │   └── solution-review.prompt.md   # Solution-review prompt
 │   └── copilot-instructions.md         # Repository-specific Copilot guidance
 ├── client/                         # React + TypeScript + Vite frontend
 │   └── src/
@@ -55,10 +53,9 @@ dhara-assessment/
 │   ├── tests/
 │   │   └── motorInsuranceService.test.ts
 │   ├── .env.example
-│   └── presentation.html           # Agentic SDLC presentation
-├── reviews/                        # Generated solution-review reports
+|── presentation.html               # Agentic SDLC presentation
 ├── README.md
-├── solution.md                     # Motor-insurance requirements and implementation
+├── solution.md                     # Motor-insurance requirements and
 └── package.json                    # Root development/build scripts
 ```
 
