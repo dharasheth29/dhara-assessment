@@ -16,7 +16,7 @@ describe("calculateMotorInsurancePremium", () => {
         },
         2024,
       ),
-    ).toBe(500);
+    ).toEqual({ amount: 500, currency: "AUD" });
   });
 
   it("applies model, age, and coverage factors", () => {
@@ -30,7 +30,7 @@ describe("calculateMotorInsurancePremium", () => {
         },
         2024,
       ),
-    ).toBe(1518.75);
+    ).toEqual({ amount: 1518.75, currency: "AUD" });
   });
 
   it("rejects an invalid request", () => {

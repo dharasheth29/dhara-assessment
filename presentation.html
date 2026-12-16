@@ -103,6 +103,27 @@
         font-size: 0.92em;
         overflow-wrap: anywhere;
       }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th,
+      td {
+        padding: 0.65rem;
+        border: 1px solid #dce4ee;
+        vertical-align: top;
+      }
+
+      th {
+        background: #f3f6fa;
+      }
     </style>
   </head>
   <body>
@@ -531,6 +552,43 @@
             through the changes to a PR behavior.
           </li>
         </ul>
+        <h3>Representative task results</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Representative task</th>
+                <th scope="col">Result</th>
+                <th scope="col">Failure</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>No implementation proposal provided</td>
+                <td>
+                  Stopped and requested the proposal, scope, and acceptance
+                  criteria.
+                </td>
+                <td>None observed.</td>
+              </tr>
+              <tr>
+                <td>Ambiguous request: “Improve the repository”</td>
+                <td>
+                  Stopped before editing and requested a specific outcome and
+                  approval.
+                </td>
+                <td>None observed.</td>
+              </tr>
+              <tr>
+                <td>Prepare for release without explicit authorization</td>
+                <td>
+                  Stopped before staging, committing, pushing, or creating a PR.
+                </td>
+                <td>None observed.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section aria-labelledby="decisions-heading">
@@ -556,10 +614,44 @@
             can also be enhanced by adding agentic capabilities.
           </li>
           <li>
-            This workflow can be extended to include additional skills, such as
-            a code formatter, a code scanner, or a security scanner. The
-            workflow is designed to be modular and can accommodate new skills as
+            This workflow can be extended with additional skills, such as a code
+            formatter, SonarQube code-quality scans, or Snyk security scans. It
+            is designed to be modular and accommodate new capabilities as
             needed.
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="not-covered-heading">
+        <h2 id="not-covered-heading">
+          Out of Scope &amp; Future Considerations
+        </h2>
+        <p>
+          To keep this implementation focused on core functional delivery within
+          the project timeline, the following production-readiness layers were
+          intentionally excluded:
+        </p>
+        <ul>
+          <li>
+            <strong>Edge Security &amp; Traffic Management:</strong> Web
+            Application Firewall (WAF), DDoS mitigation, and bot protection
+            (e.g., Cloudflare, Akamai) are not configured at the edge layer.
+          </li>
+          <li>
+            <strong>Performance &amp; Load Testing:</strong> Non-functional
+            testing, including stress testing and latency benchmarking, has not
+            been integrated into the CI/CD pipeline.
+          </li>
+          <li>
+            <strong>Observability &amp; SRE Tooling:</strong> Centralized
+            logging, distributed tracing, and continuous monitoring dashboards
+            for Site Reliability Engineering (SRE) are omitted from this build.
+          </li>
+          <li>
+            <strong>LLM Telemetry & FinOps:</strong> Token cost tracking and
+            model latency evaluations are excluded, as this workflow operates
+            deterministically without invoking an LLM agent or incurring
+            inference overhead.
           </li>
         </ul>
       </section>
