@@ -28,6 +28,7 @@ interface MotorInsuranceQuoteRequest {
   vehicleYear: number;
   driverAge: number;
   coverageType: "comprehensive" | "third-party";
+  isNewCustomer?: boolean;
 }
 ```
 
@@ -79,6 +80,9 @@ The calculated premium starts with a base premium of `500 AUD`:
 - Coverage:
   - `1.5` for comprehensive cover.
   - `1.0` for third-party cover.
+- New-customer discount:
+  - `0.9` when `isNewCustomer` is `true`.
+  - `1.0` when it is `false` or omitted.
 
 The final premium is rounded to two decimal places.
 

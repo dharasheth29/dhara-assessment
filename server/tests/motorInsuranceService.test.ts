@@ -19,6 +19,52 @@ describe("calculateMotorInsurancePremium", () => {
     ).toEqual({ amount: 500, currency: "AUD" });
   });
 
+  it("applies a 10% discount to new customers", () => {
+    expect(
+      calculateMotorInsurancePremium(
+        {
+          vehicleModel: "Toyota Corolla",
+          vehicleYear: 2024,
+          driverAge: 30,
+          coverageType: "third-party",
+          isNewCustomer: true,
+        },
+        2024,
+      ),
+    ).toEqual({ amount: 450, currency: "AUD" });
+  });
+
+  it("does not discount existing customers or requests without customer status", () => {
+    const request = {
+      vehicleModel: "Toyota Corolla",
+      vehicleYear: 2024,
+      driverAge: 30,
+      coverageType: "third-party" as const,
+    };
+
+    expect(
+      calculateMotorInsurancePremium(
+        { ...request, isNewCustomer: false },
+        2024,
+      ),
+    ).toEqual({ amount: 500, currency: "AUD" });
+    expect(calculateMotorInsurancePremium(request, 2024)).toEqual({
+      amount: 500,
+      currency: "AUD",
+    });
+  });
+
+  it("rejects a non-boolean new-customer value", () => {
+    expect(() =>
+      calculateMotorInsurancePremium(
+        JSON.parse(
+          '{"vehicleModel":"Toyota Corolla","vehicleYear":2024,"driverAge":30,"coverageType":"third-party","isNewCustomer":"true"}',
+        ),
+        2024,
+      ),
+    ).toThrow(MotorInsuranceServiceError);
+  });
+
   it("applies model, age, and coverage factors", () => {
     expect(
       calculateMotorInsurancePremium(

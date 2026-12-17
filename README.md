@@ -74,6 +74,7 @@ Send a JSON request to `POST /api/motor-insurance/quote`:
 ```
 
 `vehicleModel` must be a non-empty string. `vehicleYear` must be an integer from 1900 through the current year, `driverAge` must be an integer from 16 through 100, and `coverageType` must be either `comprehensive` or `third-party`.
+`isNewCustomer` is optional and, when provided, must be a boolean. New customers receive a 10% discount.
 
 Successful responses have this shape:
 
@@ -90,8 +91,9 @@ The amount is calculated from a base premium of AUD 500 multiplied by these fact
 - **Vehicle age:** `1 + min(current year - vehicle year, 15) × 0.02`, capping the age adjustment at 30%.
 - **Driver age:** `1.25` for drivers under 25; `1.15` for drivers aged 70 or older; otherwise `1.0`.
 - **Coverage:** `1.5` for comprehensive; `1.0` for third-party.
+- **New customer:** `0.9` when `isNewCustomer` is `true`; otherwise `1.0`.
 
-The final premium is rounded to two decimal places. The current service does not apply a customer-status discount. Invalid requests return HTTP 400 with a `code` and `message`.
+The final premium is rounded to two decimal places. Invalid requests return HTTP 400 with a `code` and `message`.
 
 ## Development
 
